@@ -4,7 +4,7 @@ Paste a YouTube recitation link and press Play. You hear each ayah, then its tra
 
 ## How it finds a recitation
 The app reads the video's title to get the surah and reciter, then plays that reciter from an open recitation library. It does not play or download the YouTube video. That is what allows screen-off and offline listening.
-- 126 reciters are included. For most, the recording may differ from the one in the video.
+- A short list of reciters is included. For most, the recording may differ from the one in the video.
 - Hussein Al-Azzam, Surah Ibrahim (https://youtu.be/24UhuAWlowM) was timed by matching each phrase to the text with speech recognition. The recording is the same length as the video, to the second.
 - If a reciter is missing, the app offers the same surah by another reciter.
 
