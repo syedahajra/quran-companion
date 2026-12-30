@@ -5,7 +5,12 @@ const $ = id => document.getElementById(id), { surahs, reciters, known } = windo
 const VOICE = { en: 'https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/', ur: 'https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/' };
 const pad = n => String(n).padStart(3, '0'), KEY = 'quran-companion-2', STORE = 'quran-audio';
 let D = { list: [], group: 1, lang: 'en' }; try { D = { ...D, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-if (!D.list.length) D.list = [{ surah: 14, reciter: 'hussein-al-azzam', pos: 0, fav: false }];
+// Each special recitation gets a card once, so one you remove stays removed.
+D.added = D.added || (D.list.length ? [14] : []);
+for (const [n, r] of [[14, 'hussein-al-azzam'], [19, 'hussein-al-azzam'], [23, 'yasser-ad-dussary']]) {
+  if (D.added.includes(n)) continue;
+  D.added.push(n); if (!D.list.some(x => x.surah === n && x.reciter === r)) D.list.push({ surah: n, reciter: r, pos: 0, fav: false });
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch {} };
 const surah = n => surahs[n - 1], reciter = id => reciters.find(r => r.id === id), has = (r, n) => !r.surahs || r.surahs.includes(n);
 
